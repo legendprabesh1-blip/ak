@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For You — Made by Aryan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #160912;
+      --bg-2: #2a1022;
+      --bg-3: #120917;
+      --card-bg: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 210, 225, 0.22);
+      --card-hover: rgba(255, 255, 255, 0.14);
+      --text-main: #fff6fa;
+      --text-soft: #f2cade;
+      --text-muted: #c99eb3;
+      --accent: #ff6b9d;
+      --accent-2: #ffd166;
+      --accent-glow: rgba(255, 107, 157, 0.45);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      --pill-bg: rgba(255, 255, 255, 0.12);
+    }
+
+    html[data-theme="light"] {
+      --bg-1: #fff3f7;
+      --bg-2: #ffe2ec;
+      --bg-3: #f7e8ff;
+      --card-bg: rgba(255, 255, 255, 0.72);
+      --card-border: rgba(219, 79, 128, 0.2);
+      --card-hover: rgba(255, 255, 255, 0.92);
+      --text-main: #2d1420;
+      --text-soft: #66354a;
+      --text-muted: #935d74;
+      --accent: #e0437b;
+      --accent-2: #d98a1c;
+      --accent-glow: rgba(224, 67, 123, 0.28);
+      --shadow: 0 20px 50px rgba(145, 58, 92, 0.16);
+      --pill-bg: rgba(255, 255, 255, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(155deg, var(--bg-1), var(--bg-2), var(--bg-3));
+      color: var(--text-main);
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: background 0.5s ease, color 0.4s ease;
+      position: relative;
+    }
+
+    /* Ambient floating background */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.55;
+      animation: driftOrb 12s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 240px;
+      height: 240px;
+      background: var(--accent);
+      top: -60px;
+      left: -50px;
+    }
+
+    .orb-2 {
+      width: 220px;
+      height: 220px;
+      background: var(--accent-2);
+      bottom: -50px;
+      right: -50px;
+      animation-delay: -5s;
+    }
+
+    @keyframes driftOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(24px, 30px) scale(1.15); }
+    }
+
+    .floating-item {
+      position: absolute;
+      bottom: -40px;
+      user-select: none;
+      animation: riseUp linear forwards;
+      opacity: 0;
+    }
+
+    @keyframes riseUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.85;
+      }
+      85% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateY(-110dvh) translateX(26px) rotate(24deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* Mobile Viewport Shell */
+    .phone-frame {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 430px;
+      height: 100dvh;
+      max-height: 860px;
+      display: flex;
+      flex-direction: column;
+      background: var(--card-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: background 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+    }
+
+    @media (min-width: 480px) {
+      .phone-frame {
+        height: 92dvh;
+        border-radius: 36px;
+      }
+    }
+
+    /* Top Bar */
+    .top-bar {
+      padding: 16px 18px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 10;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .page-tag {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      color: var(--text-soft);
+      background: var(--pill-bg);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: var(--pill-bg);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.3s ease;
+    }
+
+    .theme-btn:active {
+      transform: scale(0.94);
+    }
+
+    .progress-track {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .progress-step {
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(150, 120, 135, 0.25);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-step.done .progress-fill {
+      width: 100%;
+    }
+
+    .progress-step.active .progress-fill {
+      width: 100%;
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    /* Pages Container */
+    .pages-viewport {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page {
+      position: absolute;
+      inset: 0;
+      padding: 12px 22px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      transform: translateX(48px) scale(0.97);
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+
+    .page.active {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .page.exit-left {
+      opacity: 0;
+      transform: translateX(-48px) scale(0.97);
+    }
+
+    /* Animated text helpers */
+    .anim-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .page.active .anim-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .page.active .delay-1 { transition-delay: 0.08s; }
+    .page.active .delay-2 { transition-delay: 0.18s; }
+    .page.active .delay-3 { transition-delay: 0.28s; }
+    .page.active .delay-4 { transition-delay: 0.38s; }
+    .page.active .delay-5 { transition-delay: 0.48s; }
+
+    .script-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.5rem, 10vw, 3.3rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--accent);
+      text-shadow: 0 4px 20px var(--accent-glow);
+      margin-bottom: 10px;
+    }
+
+    .heading-serif {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.75rem, 7vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .simple-text {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-soft);
+      max-width: 340px;
+    }
+
+    /* Heart & Badge Animations */
+    .pulse-heart {
+      font-size: 62px;
+      display: inline-block;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 8px 22px var(--accent-glow));
+      animation: beatHeart 1.8s ease-in-out infinite;
+    }
+
+    @keyframes beatHeart {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.14); }
+      45% { transform: scale(0.98); }
+      65% { transform: scale(1.08); }
+    }
+
+    .soft-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--pill-bg);
+      border: 1px solid var(--card-border);
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    /* Cards & Lists */
+    .card-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-top: 14px;
+      text-align: left;
+    }
+
+    .love-card {
+      background: var(--pill-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .love-card:hover {
+      background: var(--card-hover);
+      transform: translateY(-2px);
+    }
+
+    .love-card.picked {
+      border-color: var(--accent);
+      box-shadow: 0 0 18px var(--accent-glow);
+    }
+
+    .card-emoji {
+      font-size: 24px;
+      flex-shrink: 0;
+      animation: gentleFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .card-sub {
+      font-size: 13px;
+      color: var(--text-soft);
+      line-height: 1.4;
+    }
+
+    /* Vow items */
+    .vow-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+      text-align: left;
+    }
+
+    .vow-box {
+      padding: 12px 15px;
+      border-radius: 16px;
+      background: var(--pill-bg);
+      border-left: 3.5px solid var(--accent);
+      font-size: 14px;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    /* Proposal Page */
+    .proposal-ring {
+      font-size: 56px;
+      margin-bottom: 10px;
+      display: inline-block;
+      animation: spinGlow 3.5s ease-in-out infinite;
+      filter: drop-shadow(0 0 18px var(--accent-glow));
+    }
+
+    @keyframes spinGlow {
+      0%, 100% { transform: rotate(-6deg) scale(1); }
+      50% { transform: rotate(8deg) scale(1.1); }
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+      margin-top: 22px;
+      min-height: 54px;
+      position: relative;
+      width: 100%;
+    }
+
+    .yes-btn {
+      padding: 13px 26px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), #ff9472);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 26px var(--accent-glow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .yes-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .yes-btn:active {
+      transform: scale(0.96);
+    }
+
+    .maybe-btn {
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: var(--pill-bg);
+      color: var(--text-soft);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .celebration-box {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 20px;
+      background: var(--pill-bg);
+      border: 1px solid var(--accent);
+      box-shadow: 0 0 28px var(--accent-glow);
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .celebration-box.show {
+      display: block;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.82); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Bottom Navigation & Credit */
+    .bottom-area {
+      padding: 10px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .nav-btn {
+      flex: 1;
+      padding: 11px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--card-border);
+      background: var(--pill-bg);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.25s ease, opacity 0.25s ease;
+    }
+
+    .nav-btn.primary {
+      background: linear-gradient(135deg, var(--accent), #ff8fa3);
+      color: #fff;
+      border: none;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .nav-btn:not(:disabled):active {
+      transform: scale(0.96);
+    }
+
+    .credit-footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+    }
+
+    .credit-footer strong {
+      color: var(--accent);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-layer" id="ambientLayer">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <main class="phone-frame" id="phoneFrame">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="top-controls">
+        <span class="page-tag" id="pageIndicator">Page 1 of 5</span>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle Dark or Light Mode">
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel">Light Mode</span>
+        </button>
+      </div>
+      <div class="progress-track" id="progressTrack">
+        <div class="progress-step active" data-step="0"><div class="progress-fill"></div></div>
+        <div class="progress-step" data-step="1"><div class="progress-fill"></div></div>
+        <div class="progress-step" data-step="2"><div class="progress-fill"></div></div>
+        <div class="progress-step" data-step="3"><div class="progress-fill"></div></div>
+        <div class="progress-step" data-step="4"><div class="progress-fill"></div></div>
+      </div>
+    </header>
+
+    <!-- 5 Pages -->
+    <section class="pages-viewport" id="pagesViewport">
+      <!-- Page 1 -->
+      <article class="page active" data-page="0">
+        <span class="soft-badge anim-item delay-1">Made with love by Aryan</span>
+        <div class="pulse-heart anim-item delay-2">💖</div>
+        <h1 class="script-title anim-item delay-3">Hey You...</h1>
+        <p class="simple-text anim-item delay-4">
+          I made these 5 simple pages just to tell you how special you are to me. Swipe or tap next to read.
+        </p>
+      </article>
+
+      <!-- Page 2 -->
+      <article class="page" data-page="1">
+        <h2 class="heading-serif anim-item delay-1">Why I Like You</h2>
+        <p class="simple-text anim-item delay-2">Tap a card to highlight what you mean to me.</p>
+        <div class="card-stack">
+          <div class="love-card anim-item delay-2" onclick="toggleCard(this)">
+            <span class="card-emoji">😊</span>
+            <div>
+              <div class="card-title">Your Sweet Smile</div>
+              <div class="card-sub">It makes even a tiring day feel bright and easy.</div>
+            </div>
+          </div>
+          <div class="love-card anim-item delay-3" onclick="toggleCard(this)">
+            <span class="card-emoji">🌸</span>
+            <div>
+              <div class="card-title">Your Kind Heart</div>
+              <div class="card-sub">You care in small, real ways that I really notice.</div>
+            </div>
+          </div>
+          <div class="love-card anim-item delay-4" onclick="toggleCard(this)">
+            <span class="card-emoji">✨</span>
+            <div>
+              <div class="card-title">Just Being You</div>
+              <div class="card-sub">Talking to you is my favorite part of the day.</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Page 3 -->
+      <article class="page" data-page="2">
+        <h2 class="heading-serif anim-item delay-1">My Favorite Moments</h2>
+        <p class="simple-text anim-item delay-2">
+          Every time we talk, laugh, or share a quiet moment, it stays in my mind a little longer.
+        </p>
+        <div class="card-stack">
+          <div class="love-card anim-item delay-3" onclick="toggleCard(this)">
+            <span class="card-emoji">💬</span>
+            <div>
+              <div class="card-title">Late & Random Talks</div>
+              <div class="card-sub">Hours pass so fast whenever we start chatting.</div>
+            </div>
+          </div>
+          <div class="love-card anim-item delay-4" onclick="toggleCard(this)">
+            <span class="card-emoji">🎶</span>
+            <div>
+              <div class="card-title">Good Vibes Together</div>
+              <div class="card-sub">Even simple moments feel extra warm with you.</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Page 4 -->
+      <article class="page" data-page="3">
+        <h2 class="heading-serif anim-item delay-1">What I Promise You</h2>
+        <p class="simple-text anim-item delay-2">Simple promises from Aryan to you:</p>
+        <div class="vow-list">
+          <div class="vow-box anim-item delay-2">I will always listen to you and respect you.</div>
+          <div class="vow-box anim-item delay-3">I will stand by you in happy and hard days.</div>
+          <div class="vow-box anim-item delay-4">I will try to keep a smile on your face.</div>
+          <div class="vow-box anim-item delay-5">I will be honest, loyal, and always there for you.</div>
+        </div>
+      </article>
+
+      <!-- Page 5 -->
+      <article class="page" data-page="4">
+        <div class="proposal-ring anim-item delay-1">💍</div>
+        <h2 class="script-title anim-item delay-2">Will You Be Mine?</h2>
+        <p class="simple-text anim-item delay-3">
+          I really like you and want to be with you. Will you be my girlfriend?
+        </p>
+
+        <div class="btn-group anim-item delay-4" id="proposalButtons">
+          <button class="yes-btn" id="yesBtn" type="button">Yes, I Will! 💕</button>
+          <button class="maybe-btn" id="maybeBtn" type="button">Let me think</button>
+        </div>
+
+        <div class="celebration-box" id="celebrationBox">
+          <h3 class="script-title" style="font-size: 2.3rem; margin-bottom: 6px;">Yay!! You Said Yes!</h3>
+          <p class="simple-text" style="margin: 0 auto 10px;">
+            You just made me the happiest guy ever. Thank you for saying yes!
+          </p>
+          <p class="simple-text" style="font-weight: 700; color: var(--accent); margin: 0 auto;">
+            — Forever yours, Aryan ❤️
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Bottom Navigation & Credit -->
+    <footer class="bottom-area">
+      <div class="nav-row">
+        <button class="nav-btn" id="prevBtn" type="button" disabled>← Back</button>
+        <button class="nav-btn primary" id="nextBtn" type="button">Next →</button>
+      </div>
+      <div class="credit-footer">
+        Website created &amp; credited to <strong>Aryan</strong>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const totalPages = 5;
+    let currentPage = 0;
+
+    const pages = document.querySelectorAll('.page');
+    const steps = document.querySelectorAll('.progress-step');
+    const pageIndicator = document.getElementById('pageIndicator');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+    const ambientLayer = document.getElementById('ambientLayer');
+    const yesBtn = document.getElementById('yesBtn');
+    const maybeBtn = document.getElementById('maybeBtn');
+    const celebrationBox = document.getElementById('celebrationBox');
+
+    function updateUI() {
+      pages.forEach((page, idx) => {
+        page.classList.remove('active', 'exit-left');
+        if (idx === currentPage) {
+          page.classList.add('active');
+        } else if (idx < currentPage) {
+          page.classList.add('exit-left');
+        }
+      });
+
+      steps.forEach((step, idx) => {
+        step.classList.remove('active', 'done');
+        if (idx < currentPage) step.classList.add('done');
+        if (idx === currentPage) step.classList.add('active');
+      });
+
+      pageIndicator.textContent = `Page ${currentPage + 1} of ${totalPages}`;
+      prevBtn.disabled = currentPage === 0;
+      nextBtn.disabled = currentPage === totalPages - 1;
+      nextBtn.style.display = currentPage === totalPages - 1 ? 'none' : 'block';
+    }
+
+    function goToPage(index) {
+      if (index < 0 || index >= totalPages) return;
+      currentPage = index;
+      updateUI();
+      spawnBurst(5);
+    }
+
+    prevBtn.addEventListener('click', () => goToPage(currentPage - 1));
+    nextBtn.addEventListener('click', () => goToPage(currentPage + 1));
+
+    steps.forEach((step) => {
+      step.addEventListener('click', () => {
+        goToPage(Number(step.dataset.step));
+      });
+    });
+
+    // Swipe support for mobile
+    let touchStartX = 0;
+    const viewport = document.getElementById('pagesViewport');
+
+    viewport.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    viewport.addEventListener('touchend', (e) => {
+      const touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 45) {
+        if (diff > 0 && currentPage < totalPages - 1) {
+          goToPage(currentPage + 1);
+        } else if (diff < 0 && currentPage > 0) {
+          goToPage(currentPage - 1);
+        }
+      }
+    }, { passive: true });
+
+    // Dark / Light mode toggle
+    themeToggle.addEventListener('click', () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        html.setAttribute('data-theme', 'light');
+        themeIcon.textContent = '🌙';
+        themeLabel.textContent = 'Dark Mode';
+      } else {
+        html.setAttribute('data-theme', 'dark');
+        themeIcon.textContent = '☀️';
+        themeLabel.textContent = 'Light Mode';
+      }
+    });
+
+    // Card tap selection
+    function toggleCard(cardEl) {
+      cardEl.classList.toggle('picked');
+      spawnBurst(3);
+    }
+
+    // Floating hearts & sparkles
+    const symbols = ['💖', '💕', '✨', '🌸', '❤️'];
+
+    function spawnFloatingItem(customSymbol = null, fast = false) {
+      const el = document.createElement('span');
+      el.className = 'floating-item';
+      el.textContent = customSymbol || symbols[Math.floor(Math.random() * symbols.length)];
+      el.style.left = `${Math.random() * 92 + 4}%`;
+      el.style.fontSize = `${Math.random() * 12 + 16}px`;
+      const duration = fast ? (Math.random() * 1.4 + 1.8) : (Math.random() * 4 + 5);
+      el.style.animationDuration = `${duration}s`;
+      ambientLayer.appendChild(el);
+
+      setTimeout(() => {
+        el.remove();
+      }, duration * 1000);
+    }
+
+    function spawnBurst(count = 12) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => spawnFloatingItem('💖', true), i * 70);
+      }
+    }
+
+    setInterval(() => spawnFloatingItem(), 1100);
+
+    // Playful "Let me think" button
+    let dodgeCount = 0;
+    maybeBtn.addEventListener('mouseover', moveMaybeButton);
+    maybeBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      moveMaybeButton();
+    }, { passive: false });
+
+    function moveMaybeButton() {
+      dodgeCount++;
+      if (dodgeCount >= 4) {
+        maybeBtn.textContent = 'Okay, Yes! 💖';
+        maybeBtn.className = 'yes-btn';
+        maybeBtn.onclick = handleYes;
+        return;
+      }
+      const x = Math.floor(Math.random() * 120) - 60;
+      const y = Math.floor(Math.random() * 70) - 35;
+      maybeBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function handleYes() {
+      celebrationBox.classList.add('show');
+      document.getElementById('proposalButtons').style.display = 'none';
+      spawnBurst(24);
+    }
+
+    yesBtn.addEventListener('click', handleYes);
+
+    updateUI();
+  </script>
+</body>
+</html>
